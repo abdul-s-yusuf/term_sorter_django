@@ -1,0 +1,60 @@
+{% extends "terms/base.html" %}
+
+
+{% block content %}
+    <div class="row">
+        <form method="post" action="{% url 'terms:index' %}?sort={{ sort_key }}">
+            {% csrf_token %}
+            <div>
+                <label for="id_text">Term</label>
+                {% if form.non_field_errors %}
+                    <div class="error">{{ form.non_field_errors|striptags }}</div>
+                {% endif %}
+                {{ form.text }}
+                {% if form.text.errors %}
+                    <div class="error">{{ form.text.errors|striptags }}</div>
+                {% endif %}
+            </div>
+            <div style="margin-top: .6rem;">
+                <button type="submit">Add</button>
+            </div>
+        </form>
+
+        <form method="get" action="{% url 'terms:index' %}">
+            <div>
+                <label for="sort">Sort</label>
+                <select id="sort" name="sort" onchange="this.form.submit()">
+                    {% for key, label in sort_options %}
+                        <option value="{{ key }}" {% if key == sort_key %}selected{% endif %}>
+                            {{ label }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+            <noscript style="margin-top: .6rem; display:block;">
+                <button type="submit">Apply</button>
+            </noscript>
+        </form>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Term</th>
+                <th>Created</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for t in terms %}
+                <tr>
+                    <td>{{ t.text }}</td>
+                    <td class="meta">{{ t.created_at|date:"Y-m-d H:i" }}</td>
+                </tr>
+            {% empty %}
+                <tr>
+                    <td colspan="2" class="meta">No terms yet — add one above.</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}

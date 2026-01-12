@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Term Sorter{% endblock %}</title>
+    <style>
+        body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; margin: 2rem; }
+        .row { display: flex; gap: 1rem; flex-wrap: wrap; align-items: end; }
+        form { margin: 0; }
+        label { display: block; font-weight: 600; margin-bottom: .25rem; }
+        input[type="text"], select { padding: .5rem .6rem; min-width: 280px; }
+        button { padding: .55rem .8rem; cursor: pointer; }
+        .error { color: #b00020; margin-top: .5rem; }
+        table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
+        th, td { text-align: left; border-bottom: 1px solid #ddd; padding: .6rem; }
+        .meta { color: #666; font-size: .9rem; }
+    </style>
+</head>
+<body>
+    <h1>Term Sorter</h1>
+    <p class="meta">Add a term, then sort the list using the dropdown.</p>
+
+    {% block content %}
+    {% endblock %}
+</body>
+</html>
